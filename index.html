@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Repositório Jurídico-Técnico SEMAS/PA — Análise do CAR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --dark:    #27323D;
+  --dark2:   #515A64;
+  --yellow:  #FBE549;
+  --white:   #FFFFFF;
+  --offwhite:#F5F6F7;
+  --lgray:   #E3E6E8;
+  --mgray:   #A8ADB3;
+  --font:    'Segoe UI', system-ui, sans-serif;
+  --radius:  10px;
+  --rsm:     6px;
+  --pad-bg:  #C8F7C5; --pad-txt: #155724; --pad-brd: #86C98A;
+  --req-bg:  #FFF3CD; --req-txt: #7A5A00; --req-brd: #D4A017;
+  --rev-bg:  #FFE0E0; --rev-txt: #8B2800; --rev-brd: #E88080;
+  --des-bg:  #EBEBEB; --des-txt: #555555; --des-brd: #BBBBBB;
+  --ava-bg:  #E6F1FB; --ava-txt: #0C447C; --ava-brd: #7EB8E8;
+}
+body { font-family: var(--font); background: var(--offwhite); color: var(--dark); min-height: 100vh; }
+.header { background: var(--dark); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,0.18); }
+.header-top { display: flex; align-items: center; gap: 16px; padding: 14px 24px; border-bottom: 3px solid var(--yellow); }
+.logo-badge { background: var(--yellow); color: var(--dark); font-weight: 700; font-size: 13px; padding: 4px 12px; border-radius: 4px; flex-shrink: 0; }
+.header-title { flex: 1; color: var(--white); font-size: 16px; font-weight: 600; }
+.header-sub { color: var(--mgray); font-size: 12px; margin-top: 2px; }
+.search-area { padding: 10px 24px; background: var(--dark); }
+.search-wrap { position: relative; }
+.search-wrap i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--mgray); font-size: 18px; }
+.search-wrap input { width: 100%; padding: 9px 14px 9px 40px; border-radius: var(--rsm); border: 1.5px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.07); color: var(--white); font-size: 14px; font-family: var(--font); outline: none; transition: border-color 0.15s; }
+.search-wrap input::placeholder { color: var(--mgray); }
+.search-wrap input:focus { border-color: var(--yellow); }
+.layout { display: flex; max-width: 1140px; margin: 0 auto; padding: 20px 16px; gap: 20px; }
+.sidebar { width: 220px; flex-shrink: 0; }
+.sidebar-sticky { position: sticky; top: 130px; }
+.sidebar-section { margin-bottom: 20px; }
+.sidebar h3 { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mgray); padding: 0 8px; margin-bottom: 6px; }
+.cat-btn { display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 10px; border-radius: var(--rsm); border: none; background: transparent; cursor: pointer; font-size: 13px; color: var(--dark2); font-family: var(--font); text-align: left; transition: background 0.12s; margin-bottom: 2px; }
+.cat-btn:hover { background: var(--lgray); }
+.cat-btn.active { font-weight: 600; color: var(--dark); background: var(--white); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.cat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.cat-count { margin-left: auto; font-size: 11px; background: var(--offwhite); border-radius: 999px; padding: 1px 7px; color: var(--mgray); }
+.cat-btn.active .cat-count { background: var(--yellow); color: var(--dark); }
+.status-btn { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 10px; border-radius: var(--rsm); border: none; background: transparent; cursor: pointer; font-size: 12px; color: var(--dark2); font-family: var(--font); text-align: left; transition: background 0.12s; margin-bottom: 2px; }
+.status-btn:hover { background: var(--lgray); }
+.status-btn.active { font-weight: 700; }
+.status-btn.active.s-pad { background: var(--pad-bg); color: var(--pad-txt); }
+.status-btn.active.s-req { background: var(--req-bg); color: var(--req-txt); }
+.status-btn.active.s-rev { background: var(--rev-bg); color: var(--rev-txt); }
+.status-btn.active.s-des { background: var(--des-bg); color: var(--des-txt); }
+.status-btn.active.s-ava { background: var(--ava-bg); color: var(--ava-txt); }
+.status-btn.active.s-all { background: var(--dark); color: var(--white); }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.main { flex: 1; min-width: 0; }
+.results-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.results-count { font-size: 12px; color: var(--mgray); }
+.tema-card { background: var(--white); border: 1px solid var(--lgray); border-radius: var(--radius); margin-bottom: 8px; overflow: hidden; transition: border-color 0.15s, box-shadow 0.15s; }
+.tema-card:hover { border-color: #C5CDD3; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.tema-card.open { border-color: var(--dark); box-shadow: 0 3px 12px rgba(0,0,0,0.10); }
+.tema-header { display: flex; align-items: center; gap: 12px; padding: 13px 16px; cursor: pointer; user-select: none; }
+.cat-stripe { width: 4px; border-radius: 2px; align-self: stretch; flex-shrink: 0; min-height: 20px; }
+.tema-title-wrap { flex: 1; min-width: 0; }
+.tema-title { font-size: 14px; font-weight: 600; color: var(--dark); line-height: 1.4; }
+.tema-cat-label { font-size: 11px; color: var(--mgray); margin-top: 2px; }
+.tema-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.badge-status { font-size: 11px; padding: 3px 10px; border-radius: 4px; font-weight: 700; border: 1px solid; white-space: nowrap; }
+.s-pad { background: var(--pad-bg); color: var(--pad-txt); border-color: var(--pad-brd); }
+.s-req { background: var(--req-bg); color: var(--req-txt); border-color: var(--req-brd); }
+.s-rev { background: var(--rev-bg); color: var(--rev-txt); border-color: var(--rev-brd); }
+.s-des { background: var(--des-bg); color: var(--des-txt); border-color: var(--des-brd); }
+.s-ava { background: var(--ava-bg); color: var(--ava-txt); border-color: var(--ava-brd); }
+.chevron-ico { font-size: 18px; color: var(--mgray); transition: transform 0.2s; }
+.open .chevron-ico { transform: rotate(180deg); }
+.tema-body { display: none; border-top: 1px solid var(--lgray); padding: 18px 20px; background: #FAFBFC; }
+.open .tema-body { display: block; }
+.sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mgray); margin-bottom: 10px; }
+.regra-box { background: var(--white); border: 1px solid var(--lgray); border-left: 4px solid var(--dark); border-radius: 0 var(--rsm) var(--rsm) 0; padding: 14px 16px; font-size: 13px; line-height: 1.75; color: var(--dark); white-space: pre-wrap; margin-bottom: 16px; }
+.acao-box { display: flex; gap: 10px; border-radius: var(--rsm); padding: 11px 14px; font-size: 12px; line-height: 1.6; margin-bottom: 16px; border: 1px solid; }
+.acao-box.req { background: var(--req-bg); border-color: var(--req-brd); color: var(--req-txt); }
+.acao-box.rev { background: var(--rev-bg); border-color: var(--rev-brd); color: var(--rev-txt); }
+.acao-box.des { background: var(--des-bg); border-color: var(--des-brd); color: var(--des-txt); }
+.acao-box i { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.docs-grid { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.doc-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; background: var(--white); border: 1px solid var(--lgray); border-radius: var(--rsm); }
+.doc-icon { font-size: 16px; margin-top: 2px; flex-shrink: 0; }
+.doc-text { flex: 1; min-width: 0; }
+.doc-nome { font-size: 13px; font-weight: 600; color: var(--dark); line-height: 1.4; margin-bottom: 2px; }
+.doc-desc { font-size: 12px; color: var(--dark2); line-height: 1.5; }
+.doc-tipo { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; flex-shrink: 0; align-self: flex-start; margin-top: 2px; }
+.t-memo { background: #E6F1FB; color: #0C447C; }
+.t-pj   { background: #F0EEFF; color: #4A3B99; }
+.t-in   { background: #EAF5EC; color: #1B5E34; }
+.t-lei  { background: #E1F5EE; color: #085041; }
+.t-dec  { background: #FFF3DA; color: #7A4F00; }
+.t-nt   { background: #F0F0F0; color: #444; }
+.t-ofi  { background: #FDE8E0; color: #8B2800; }
+.t-par  { background: #FFF3DA; color: #7A4F00; }
+.t-pae  { background: #F5E8F5; color: #5C1F7A; }
+.tags-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 11px; padding: 3px 10px; border-radius: 999px; background: var(--offwhite); border: 1px solid var(--lgray); color: var(--dark2); cursor: pointer; }
+.tag:hover { background: var(--lgray); }
+.empty { text-align: center; padding: 4rem 1rem; color: var(--mgray); font-size: 14px; }
+.empty i { font-size: 36px; display: block; margin-bottom: 12px; }
+mark { background: #FEF08A; color: #713F12; border-radius: 2px; padding: 0 1px; }
+@media (max-width: 700px) {
+  .layout { flex-direction: column; padding: 12px; }
+  .sidebar { width: 100%; }
+  .sidebar-sticky { position: static; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <span class="logo-badge">SEMAS/PA</span>
+    <div>
+      <div class="header-title">Repositório Jurídico-Técnico — Análise do CAR</div>
+      <div class="header-sub">DIGEO · DINURE · DIMUC · Versão 2026 · Uso interno</div>
+    </div>
+  </div>
+  <div class="search-area">
+    <div class="search-wrap">
+      <i class="ti ti-search"></i>
+      <input type="text" id="busca" placeholder="Buscar por tema, palavra-chave ou documento… ex: unificação, nascente, art. 67, tolerância" oninput="filtrar()">
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="sidebar-sticky">
+
+      <div class="sidebar-section">
+        <h3>Situação</h3>
+        <button class="status-btn active s-all" onclick="setStatus('all',this)">
+          <span class="status-dot" style="background:#27323D"></span>Todos
+          <span class="cat-count" id="cnt-s-all"></span>
+        </button>
+        <button class="status-btn s-req" onclick="setStatus('req',this)">
+          <span class="status-dot" style="background:#D4A017"></span>Requer padronização
+          <span class="cat-count" id="cnt-s-req"></span>
+        </button>
+        <button class="status-btn s-rev" onclick="setStatus('rev',this)">
+          <span class="status-dot" style="background:#E88080"></span>Requer revisão
+          <span class="cat-count" id="cnt-s-rev"></span>
+        </button>
+        <button class="status-btn s-pad" onclick="setStatus('pad',this)">
+          <span class="status-dot" style="background:#86C98A"></span>Padronizado
+          <span class="cat-count" id="cnt-s-pad"></span>
+        </button>
+        <button class="status-btn s-des" onclick="setStatus('des',this)">
+          <span class="status-dot" style="background:#BBBBBB"></span>Descontinuado
+          <span class="cat-count" id="cnt-s-des"></span>
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Categoria</h3>
+        <button class="cat-btn active" onclick="setCategoria('all',this)">
+          <span class="cat-dot" style="background:#27323D"></span>Todas
+          <span class="cat-count" id="cnt-all"></span>
+        </button>
+        <button class="cat-btn" onclick="setCategoria('doc',this)">
+          <span class="cat-dot" style="background:#185FA5"></span>Análise documental
+          <span class="cat-count" id="cnt-doc"></span>
+        </button>
+        <button class="cat-btn" onclick="setCategoria('geo',this)">
+          <span class="cat-dot" style="background:#3B6D11"></span>Análise geoespacial
+          <span class="cat-count" id="cnt-geo"></span>
+        </button>
+        <button class="cat-btn" onclick="setCategoria('val',this)">
+          <span class="cat-dot" style="background:#BA7517"></span>Análise e validação
+          <span class="cat-count" id="cnt-val"></span>
+        </button>
+        <button class="cat-btn" onclick="setCategoria('rl',this)">
+          <span class="cat-dot" style="background:#0F6E56"></span>Reserva legal
+          <span class="cat-count" id="cnt-rl"></span>
+        </button>
+        <button class="cat-btn" onclick="setCategoria('pra',this)">
+          <span class="cat-dot" style="background:#534AB7"></span>Regularização / PRA
+          <span class="cat-count" id="cnt-pra"></span>
+        </button>
+        <button class="cat-btn" onclick="setCategoria('lic',this)">
+          <span class="cat-dot" style="background:#993C1D"></span>Licenciamento
+          <span class="cat-count" id="cnt-lic"></span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="results-bar">
+      <span class="results-count" id="results-count"></span>
+    </div>
+    <div id="lista"></div>
+  </div>
+</div>
+
+<script>
+const CAT = {
+  doc:{label:'Análise documental',   cor:'#185FA5'},
+  geo:{label:'Análise geoespacial',  cor:'#3B6D11'},
+  val:{label:'Análise e validação',  cor:'#BA7517'},
+  rl: {label:'Reserva legal',        cor:'#0F6E56'},
+  pra:{label:'Regularização / PRA',  cor:'#534AB7'},
+  lic:{label:'Licenciamento',        cor:'#993C1D'},
+};
+const STATUS = {
+  pad:{label:'Padronizado',         cls:'s-pad',icon:'ti-circle-check',    acao:null},
+  req:{label:'Requer padronização', cls:'s-req',icon:'ti-alert-circle',    acao:'req'},
+  rev:{label:'Requer revisão',      cls:'s-rev',icon:'ti-exclamation-mark',acao:'rev'},
+  des:{label:'Descontinuado',       cls:'s-des',icon:'ti-ban',             acao:'des'},
+};
+const acaoMsg = {
+  req:'Ação necessária — requer padronização formal',
+  rev:'Atenção — requer revisão à luz de norma mais recente',
+  des:'Documento descontinuado — não aplicar como norma',
+};
+const acaoIcon = {req:'ti-alert-circle',rev:'ti-exclamation-mark',des:'ti-ban'};
+
+const TEMAS = [
+  {id:1,cat:'doc',status:'req',
+   titulo:'Comprovação de posse e propriedade no CAR',
+   tags:['posse','propriedade','documentação','animus possidendi','contrato','autodeclaração','DRL','confinantes','sindicato'],
+   acao:'Formalizar em norma publicada a aceitação da autodeclaração com DRL (aceita internamente mas sem norma). Verificar com CONJUR. Lista oficial: Memo 141/2020 DIGEO (SIMLAM 2020/0000026293).',
+   regra:`Para PROPRIEDADE: exigir matrícula ou certidão atualizada do CRI.
+
+Para POSSE, aceitar:
+  • Contrato particular de compra e venda com firma reconhecida (sem sobreposição)
+  • Autodeclaração registrada em cartório ou assinada digitalmente via .gov com DRL
+  • Termo de Concessão de Uso emitido pela SPU
+
+NÃO aceitar:
+  ✗ Carta de confinantes como prova de posse (serve apenas para afastar sobreposição)
+  ✗ Declaração de posse emitida por sindicato rural
+
+Sobreposição ou conflito fundiário → instaurar procedimento administrativo.`,
+   docs:[
+     {tipo:'pj',  nome:'Manifastação Jurídica nº 7757/2020 – CONJUR',desc:'Define documentos válidos; exclui carta de confinantes como prova de posse'},
+     {tipo:'memo',nome:'Memo nº 141/2020 – DIGEO (SIMLAM 2020/0000026293)',desc:'Lista dos documentos admitidos internamente para comprovação de posse'},
+     {tipo:'ofi', nome:'Ofício ITERPA nº 719/2021-GP (PAE 2021/903838)',desc:'Contrato c&v com firma é idôneo — atenção: documento contém a palavra "Minuta" e não possui número'},
+     {tipo:'pae', nome:'PAE 2023/561704',desc:'Trata critérios de comprovação de posse'},
+   ]},
+  {id:2,cat:'doc',status:'rev',
+   titulo:'Posse em áreas SPU — ex-assentamentos',
+   tags:['SPU','assentamento','ex-assentamento','Bela Terra','posse','TCU','concessão'],
+   acao:'Orientação veio via Despacho da CONJUR, não Parecer formal. Solicitar manifestação jurídica formal e documento específico sobre áreas retornadas à SPU antes de padronizar.',
+   regra:`Para imóveis que retornaram à gestão da SPU:
+
+→ Exigir Termo de Concessão de Uso (TCU) emitido pela SPU como comprovante de posse.
+
+Atenção: orientação via Despacho — solicitar Parecer formal antes de aplicar em larga escala.`,
+   docs:[
+     {tipo:'pae',nome:'PAE 2023/163376 – Assentamentos Bela Terra I e II (SPU)',desc:'CONJUR orienta exigir TCU da SPU como comprovante de posse'},
+     {tipo:'pj', nome:'Manifastação Jurídica nº 7757/2020 – CONJUR',desc:'Base geral sobre documentos de posse admitidos no CAR'},
+   ]},
+  {id:3,cat:'doc',status:'req',
+   titulo:'ART para elaboração e alteração de CAR',
+   tags:['ART','responsável técnico','RT','anotação','validade','baixa','cancelamento','alteração'],
+   acao:'Regra clara — publicar como procedimento padrão formal para evitar interpretações divergentes entre analistas.',
+   regra:`Nova ART obrigatória em:
+  (i)   Cancelamento (baixa) do CAR
+  (ii)  Alteração de área
+  (iii) Alteração de proprietário
+  (iv)  Alteração de responsável técnico
+
+A ART não possui prazo de validade — não exigir renovação periódica.`,
+   docs:[
+     {tipo:'memo',nome:'Memo nº 227299/2023 – GEOTEC',desc:'Define quando nova ART é obrigatória e confirma ausência de prazo de validade'},
+     {tipo:'in',  nome:'IN MMA nº 02/2014',desc:'Norma federal de referência sobre inscrição e análise no SICAR'},
+     {tipo:'in',  nome:'IN SEMAS nº 02/2023',desc:'Parâmetros técnicos para análise do CAR no âmbito estadual'},
+   ]},
+  {id:4,cat:'doc',status:'req',
+   titulo:'Títulos INCRA com indício de fraude',
+   tags:['INCRA','fraude','certidão','autenticidade','título','Belo Monte','Pacoval','Penetecaua','gleba'],
+   acao:'Emitir alerta formal interno e definir procedimento padrão de verificação prévia junto à SR/INCRA antes de aceitar qualquer certidão dessas glebas.',
+   regra:`Ao receber Certidão de Autenticidade de Título INCRA referente a glebas no Pará (Belo Monte, Pacoval, Penetecaua etc.):
+
+1. NÃO presumir autenticidade sem verificação prévia
+2. Consultar a Superintendência Regional do INCRA antes de aceitar
+3. Ao identificar documento suspeito → adotar providências e comunicar ao setor competente`,
+   docs:[
+     {tipo:'ofi',nome:'Ofício INCRA nº 6664/2023',desc:'Comunica certidões possivelmente fraudulentas referentes a glebas no Pará'},
+     {tipo:'ofi',nome:'Ofício INCRA nº 7338/2023',desc:'Complementa comunicação; solicita providências'},
+   ]},
+  {id:5,cat:'geo',status:'req',
+   titulo:'Nascentes obrigatórias — base SEIRH',
+   tags:['nascente','SEIRH','hidrografia','APP','declaração','contestação','1:25.000'],
+   acao:'Definir procedimento padrão documentado: quando exigir, como registrar e como tratar contestação técnica.',
+   regra:`Quando a base SEIRH (1:25.000) indicar nascente no imóvel:
+
+→ Exigir declaração e delimitação da nascente no CAR.
+
+Contestação admitida APENAS com justificativa técnica fundamentada:
+  • Vistoria de campo com relatório técnico
+  • Laudo de fitofisionomia
+
+Registrar a exigência e a resposta do interessado no processo.`,
+   docs:[
+     {tipo:'memo',nome:'Memo nº 227152/2023 – GEOTEC/DIGEO/SAGRA',desc:'Estabelece obrigatoriedade de declarar nascentes quando identificadas na base SEIRH'},
+     {tipo:'in',  nome:'IN MMA nº 02/2014',desc:'Norma federal de referência para análise no SICAR'},
+     {tipo:'ofi', nome:'Portaria SEMAS nº 2.393/2021',desc:'Critérios para Relatório Técnico de Identificação de Fitofisionomia'},
+   ]},
+  {id:6,cat:'geo',status:'req',
+   titulo:'Feições de queimada na análise multitemporal',
+   tags:['queimada','vegetação','multitemporal','satélite','regeneração','ARL','APP','AUAS','imagem'],
+   acao:'Texto-padrão para Observação Pública já definido no Memo 209000/2019 — incorporar formalmente como modelo obrigatório na análise.',
+   regra:`Ao identificar feições de queimada:
+
+→ Manter a classificação da vegetação ANTERIOR à queimada.
+  A queimada não descaracteriza vegetação nativa preexistente.
+
+Registrar em Obs. Pública (texto-padrão):
+"Verificou-se feição de queimada conforme imagem [SATÉLITE], órbita/ponto [X], data [X], com extensão de [X ha] — [X ha] na ARL, [X ha] na APP e [X ha] na AUAS. Conforme imagem [X], a feição encontra-se em [regeneração/consolidada]."`,
+   docs:[
+     {tipo:'memo',nome:'Memo nº 209000/2019 – DIGEO',desc:'Define procedimento e texto-padrão; mantém classificação da vegetação anterior'},
+     {tipo:'in',  nome:'IN MMA nº 02/2014',desc:'Base para classificação de vegetação na análise do CAR'},
+   ]},
+  {id:7,cat:'geo',status:'req',
+   titulo:'Sobreposição com PMFS do IBAMA — análise de APAT',
+   tags:['PMFS','IBAMA','APAT','sobreposição','desconto','Fala.BR','CONJUR','laudo'],
+   acao:'Formalizar fluxo documentado: quando consultar IBAMA, quando descontar área e encaminhamento obrigatório à CONJUR após laudo.',
+   regra:`Ao identificar sobreposição entre CAR/APAT e PMFS do IBAMA:
+
+(i)  Verificar aplicabilidade de desconto de área
+(ii) Quando indicado → consultar IBAMA via Fala.BR ANTES de concluir
+(iii) Após laudo técnico → encaminhar à CONJUR/SEMAS (obrigatório)`,
+   docs:[
+     {tipo:'memo',nome:'Memo nº 227156/2023 – GEOTEC',desc:'Define procedimento para APAT/PMFS com sobreposição do IBAMA'},
+     {tipo:'in',  nome:'IN MMA nº 02/2014',desc:'Norma federal de referência'},
+   ]},
+  {id:8,cat:'geo',status:'req',
+   titulo:'APAT — não descontar hidrografias e APP',
+   tags:['APAT','hidrografia','APP','nascente','PMFS','POA','desconto','manejo florestal'],
+   acao:'Corrigir classificação da etapa na documentação interna: é Análise geoespacial para APAT, não "Análise documental".',
+   regra:`Na análise de APAT, NÃO descontar cursos d'água, APP e nascentes.
+
+Os descontos ocorrem na etapa PMFS/POA, informando a área de efetivo manejo.
+
+Justificativa: a APAT não autoriza exploração nem comprova posse. Divergências com o microzoneamento são resolvidas no PMFS/POA.`,
+   docs:[
+     {tipo:'memo',nome:'Memo nº 227330/2023 – GEOTEC',desc:'Determina não descontar hidrografias e APP em processos de APAT'},
+     {tipo:'in',  nome:'IN MMA nº 02/2014',desc:'Norma federal de referência'},
+   ]},
+  {id:9,cat:'geo',status:'req',
+   titulo:'Desmatamento não autorizado após 22/07/2008',
+   tags:['desmatamento','pós-2008','marco temporal','CFISC','RAT','shapefile','antropizado','fiscalização'],
+   acao:'Documentar fluxo formal: RAT + shapefile + encaminhamento obrigatório ao CFISC antes de finalizar análise.',
+   regra:`Ao identificar desmatamento não autorizado após 22/07/2008:
+
+(i)  Anexar RAT + shapefile da área antropizada não consolidada
+(ii) Encaminhar OBRIGATORIAMENTE ao CFISC para providências fiscalizatórias
+
+Não finalizar a análise sem este encaminhamento.`,
+   docs:[
+     {tipo:'memo',nome:'Memo nº 175/2022 – GEOTEC (PAE 2022/1249033)',desc:'Define fluxo e determina encaminhamento ao CFISC'},
+     {tipo:'in',  nome:'IN MMA nº 02/2014',desc:'Norma federal de referência'},
+     {tipo:'lei', nome:'Lei Federal nº 12.651/2012',desc:'Marco temporal de 22/07/2008 para vegetação nativa'},
+   ]},
+  {id:10,cat:'val',status:'req',
+   titulo:'Art. 67 — pequena propriedade (≤ 4 módulos fiscais)',
+   tags:['art. 67','pequena propriedade','módulo fiscal','MF','marco temporal','2008','reserva legal','direito adquirido'],
+   acao:'Alta margem interpretativa identificada pela equipe. Publicar procedimento padrão com critérios objetivos de verificação do histórico fundiário antes de aplicar o benefício.',
+   regra:`Aplicar o art. 67 SOMENTE quando:
+
+  ✓ O imóvel tinha ATÉ 4 módulos fiscais em 22/07/2008, E
+  ✓ Não houve unificação ou remembramento posterior acima desse limite
+
+Somatório de áreas contíguas com mesmo titular > 4 MF → aplicar regra geral de RL conforme ZEE.
+
+Na dúvida sobre o histórico fundiário → consultar CONJUR antes de aplicar.`,
+   docs:[
+     {tipo:'pj',  nome:'Despacho CONJUR – Art. 67 (PAE 2021/855625)',desc:'Art. 67 não se aplica quando imóvel ultrapassa 4 MF após unificação'},
+     {tipo:'pae', nome:'PAE nº 2022/1090804 – GEOTEC',desc:'Entendimentos conjuntos GEOTEC-CONJUR sobre art. 67 e desmembramento'},
+     {tipo:'memo',nome:'Memo nº 152/2022 – GEOTEC (Reunião DIGEO/CONJUR)',desc:'Consolida orientações operacionais sobre art. 67'},
+     {tipo:'lei', nome:'Lei Federal nº 12.651/2012 – Art. 67',desc:'Dispositivo legal do benefício de RL para pequena propriedade'},
+   ]},
+  {id:11,cat:'val',status:'req',
+   titulo:'Art. 67 em operações fundiárias — unificação, remembramento e desmembramento',
+   tags:['unificação','remembramento','desmembramento','imóveis limítrofes','art. 67','art. 18','módulo fiscal','contíguas','somatório'],
+   acao:'Tema com maior risco de interpretação divergente. Publicar fluxograma decisório com critérios objetivos para cada tipo de operação fundiária.',
+   regra:`Unificação / remembramento:
+  → Resultado > 4 MF → NÃO aplicar art. 67.
+  → O somatório de áreas contíguas com mesmo titular é o critério — não o tamanho individual.
+
+Desmembramento pós-22/07/2008:
+  → Verificar cada imóvel resultante individualmente.
+  → RL proporcional obrigatória em cada matrícula (art. 18 CF).
+
+Atenção a desmembramentos para fragmentar artificialmente e acessar o art. 67.`,
+   docs:[
+     {tipo:'memo',nome:'Memo nº 39/2021 – GEOTEC',desc:'Consulta à CONJUR sobre art. 67 em unificação/desmembramento'},
+     {tipo:'pj',  nome:'Despacho CONJUR – Art. 67 (PAE 2021/855625)',desc:'Somatório acima de 4 MF impede aplicação do art. 67'},
+     {tipo:'pae', nome:'PAE nº 2022/1090804 – GEOTEC',desc:'Entendimentos conjuntos GEOTEC-CONJUR sobre operações fundiárias'},
+     {tipo:'memo',nome:'Memo nº 152/2022 – GEOTEC (Reunião DIGEO/CONJUR)',desc:'Consolida orientações sobre desmembramento e RL proporcional'},
+     {tipo:'lei', nome:'Lei Federal nº 12.651/2012 – Arts. 12, 18 e 67',desc:'RL, proporcionalidade no desmembramento e pequena propriedade'},
+   ]},
+  {id:12,cat:'val',status:'req',
+   titulo:'Tolerâncias técnicas — passivos ≤ 0,5 ha e erros topológicos ≤ 1 ha',
+   tags:['tolerância','passivo','erro topológico','APP','RL','TCA','PRADA','PRA','0,5 ha','1 ha'],
+   acao:'Regra objetiva com impacto direto na decisão. Publicar como procedimento padrão obrigatório com registro no parecer.',
+   regra:`Aplicar na análise do CAR:
+
+  ✓ Passivos de RL ou APP ≤ 0,5 ha → desconsiderar
+  ✓ Erros topológicos ≤ 1 ha → desconsiderar
+  ✓ Divergências TCA/PRADA ≤ 1 ha → desprezíveis
+
+No TCA/PRADA: usar apenas a 1ª casa decimal (ex.: 1,2 ha, não 1,23 ha).
+
+OBRIGATÓRIO: registrar no parecer a aplicação da tolerância e sua base legal.`,
+   docs:[
+     {tipo:'memo',nome:'Memo nº 59/2022 – GEOTEC',desc:'Define tolerâncias: erro topológico ≤ 1 ha e passivos ≤ 0,5 ha'},
+     {tipo:'memo',nome:'Memorando Circular nº 7/2022 – SAGRA',desc:'Uniformiza aplicação das tolerâncias'},
+     {tipo:'memo',nome:'Memo nº 105/2020 – SAGRA',desc:'Tolerância de até 1 ha e 1ª casa decimal para TCA/PRADA'},
+     {tipo:'nt',  nome:'Nota Técnica nº 22293/2020 – GEAR',desc:'Divergências TCA/PRADA até 1 ha são desprezíveis'},
+     {tipo:'nt',  nome:'Nota Técnica nº 22295/2020 – GEAR',desc:'Usar 1ª casa decimal nos valores de área para TCA/PRADA'},
+   ]},
+  {id:13,cat:'val',status:'req',
+   titulo:'Supressão de vegetação secundária sem autorização (5–20 anos)',
+   tags:['vegetação secundária','supressão','AUTEF','reposição florestal','autorização','consolidado','IN 08/2015'],
+   acao:'Formalizar como exigência padrão documentada, inclusive para áreas consolidadas.',
+   regra:`Ao identificar supressão de vegetação secundária (5–20 anos) sem autorização:
+
+Exigir UMA das seguintes:
+  (a) AUTEF — Autorização de Supressão (IN SEMAS 08/2015), OU
+  (b) Comprovante de reposição florestal (Decreto Estadual nº 174/2007)
+
+Aplica-se mesmo em áreas consolidadas.`,
+   docs:[
+     {tipo:'memo',nome:'Memo nº 227432/2023 – GEOTEC',desc:'Procedimento para supressão identificada durante análise'},
+     {tipo:'nt',  nome:'Nota Técnica nº 33021/2022 – GESFLORA (PAE 2022/599882)',desc:'Confirma obrigatoriedade de reposição mesmo em áreas consolidadas'},
+     {tipo:'in',  nome:'IN SEMAS nº 08/2015',desc:'Disciplina autorização de supressão (AUTEF)'},
+     {tipo:'dec', nome:'Decreto Estadual nº 174/2007',desc:'Regula cobrança de reposição florestal no Pará'},
+   ]},
+  {id:14,cat:'val',status:'rev',
+   titulo:'Cancelamento de CAR por alheio — sobreposição > 5%',
+   tags:['cancelamento','alheio','terceiro','sobreposição','SIGEF','contraditório','matrícula','IN 01/2026'],
+   acao:'NECESSÁRIO revisar à luz da IN SEMAS nº 1, de 12/01/2026, que atualizou os procedimentos de cancelamento e suspensão. Verificar compatibilidade dos Memos anteriores com a norma vigente.',
+   regra:`Quando alheio solicitar cancelamento por sobreposição > 5%:
+
+Exigir TODOS:
+  (i)  Matrícula/registro imobiliário atualizado
+  (ii) Georreferenciamento certificado no SIGEF
+  (iii) Contraditório ao titular ANTES do cancelamento definitivo
+
+Terminologia correta: "alheio" (não "terceiro").
+Procedimentos atualizados: IN SEMAS nº 01/2026.`,
+   docs:[
+     {tipo:'memo',nome:'Memo nº 227445/2023 – GEOTEC',desc:'Fluxo para cancelamento por alheio — verificar compatibilidade com IN SEMAS 01/2026'},
+     {tipo:'nt',  nome:'Nota Técnica nº 37521/2023 – GEOTEC',desc:'Qualifica "alheio"; restringe legitimidade ao titular com domínio comprovado'},
+     {tipo:'in',  nome:'IN MMA nº 02/2014 – Art. 51',desc:'Dispositivo federal sobre cancelamento de CAR'},
+     {tipo:'in',  nome:'IN SEMAS nº 01/2026',desc:'Norma VIGENTE sobre cancelamento e suspensão — referência atual'},
+   ]},
+  {id:15,cat:'val',status:'rev',
+   titulo:'Cancelamento de CAR suspensos — sobreposição com áreas protegidas',
+   tags:['cancelamento','suspenso','UC','TI','quilombola','área protegida','30 dias','PCT','IN 01/2026'],
+   acao:'As diretrizes internas do PAE 2022/453104 não foram concluídas. Aplicar a IN SEMAS nº 1/2026, que estabelece os procedimentos vigentes de cancelamento e suspensão.',
+   regra:`Para CAR suspensos > 30 dias por sobreposição com áreas protegidas (UC, TI, TQ etc.):
+
+→ Aplicar IN SEMAS nº 1/2026 (procedimentos vigentes).
+
+Ressalvar: CAR vinculados a atos autorizativos em vigor ou a PCT — não cancelar sem análise individualizada.`,
+   docs:[
+     {tipo:'pae', nome:'PAE nº 2022/453104 – GEOTEC/SAGRA',desc:'Diretrizes não concluídas internamente — usar IN SEMAS 01/2026'},
+     {tipo:'in',  nome:'IN SEMAS nº 01/2026',desc:'Norma VIGENTE — procedimentos de cancelamento e suspensão'},
+     {tipo:'in',  nome:'IN MMA nº 02/2014 – Art. 51',desc:'Dispositivo federal sobre cancelamento'},
+   ]},
+  {id:16,cat:'val',status:'req',
+   titulo:'Reabertura de CAR validado (status ATIVO)',
+   tags:['reabertura','CAR ativo','validado','shapefile','ART','DAE','microzoneamento','retificação'],
+   acao:'Atualizar o Memo 228864/2024 para incluir critérios objetivos de reabertura: deve ser fundamentada por documentos comprobatórios, mapas ou relatórios.',
+   regra:`Para reabrir CAR já validado (status ATIVO), exigir TODOS:
+
+  (i)  Justificativa de alteração física ou jurídica relevante
+  (ii) Arquivos shapefile para reanálise
+  (iii) ART e microzoneamento, quando aplicável
+  (iv) Comprovante de DAE, quando exigido
+
+Sem documentação completa → negar a reabertura.`,
+   docs:[
+     {tipo:'memo',nome:'Memo nº 228889/2024 – GEOTEC',desc:'Requisitos para reabertura de CAR validado'},
+     {tipo:'memo',nome:'Memo nº 228864/2024 – DIGEO/SAGRA',desc:'Fluxo geral de análise — atualizar quanto à reabertura'},
+     {tipo:'in',  nome:'IN MMA nº 02/2014',desc:'Norma federal de referência'},
+     {tipo:'in',  nome:'IN SEMAS nº 02/2023',desc:'Parâmetros técnicos para análise do CAR no Pará'},
+   ]},
+  {id:17,cat:'rl',status:'req',
+   titulo:'Mineração e obrigatoriedade de RL e CAR',
+   tags:['mineração','reserva legal','ARL','CAR','pesquisa mineral','licenciamento','recomposição','dano ambiental','utilidade pública'],
+   acao:'Acrescentar ao procedimento: mineração em área de uso alternativo pode ser autorizada pelo órgão ambiental. Passivo sobre ARL gera obrigação de recuperação/recomposição.',
+   regra:`A atividade minerária NÃO dispensa a ARL nem a inscrição no CAR.
+
+Exceção restrita: pesquisa mineral de baixo impacto + provisória + não realizada pelo proprietário.
+  → Mesmo na exceção: licenciamento ambiental é obrigatório.
+
+Mineração em área de uso alternativo do solo → autorização do órgão ambiental competente.
+Passivo sobre ARL → recuperação e recomposição integral obrigatórias.`,
+   docs:[
+     {tipo:'par',  nome:'Parecer PGE nº 000282/2022',desc:'Orientação vinculante: mineração não dispensa ARL nem CAR'},
+     {tipo:'memo', nome:'Memorando Circular nº 9/2022 – SAGRA',desc:'Determina observância ao Parecer PGE 282/2022'},
+     {tipo:'pj',   nome:'Manifastação Jurídica nº 290/2015',desc:'RL em áreas com servidão minerária; critérios de compensação'},
+     {tipo:'lei',  nome:'Lei Federal nº 12.651/2012',desc:'Base legal para obrigatoriedade de RL'},
+   ]},
+  {id:18,cat:'rl',status:'req',
+   titulo:'Compensação de RL por doação em UC fora do Pará',
+   tags:['compensação','reserva legal','UC','unidade de conservação','bioma','PRA','doação','fora do estado'],
+   acao:'4 requisitos cumulativos bem definidos — pode ser padronizada diretamente via instrução formal.',
+   regra:`Admitir compensação em UC fora do Pará APENAS com os 4 requisitos CUMULATIVOS:
+
+  (i)  Mesmo bioma + identidade ecológica comprovada
+  (ii) Inviabilidade técnica e/ou econômica de compensar no Pará
+  (iii) Área classificada como prioritária para conservação
+  (iv) Cumprimento do Dec. Est. nº 1.379/2015 e Dec. Fed. nº 8.235/2014
+
+A ausência de qualquer requisito impede a compensação fora do estado.`,
+   docs:[
+     {tipo:'pj',  nome:'PAE nº 2021/166857 – CONJUR',desc:'Admite compensação em UC fora do Pará com os 4 requisitos cumulativos'},
+     {tipo:'dec', nome:'Decreto Estadual nº 1.379/2015',desc:'Cria o PRA/PA; regula compensação de RL por doação em UC'},
+     {tipo:'dec', nome:'Decreto Federal nº 8.235/2014',desc:'Normas gerais do PRA'},
+     {tipo:'lei', nome:'Lei Federal nº 12.651/2012 – Arts. 44 a 50',desc:'Dispositivos sobre compensação e mecanismos de RL'},
+   ]},
+  {id:19,cat:'rl',status:'req',
+   titulo:'Excedente de RL (art. 68) para servidão florestal ou CRA',
+   tags:['art. 68','excedente','servidão florestal','CRA','cota','direito adquirido','legislação anterior'],
+   acao:'Relaciona-se também à Análise geoespacial de suporte ao Licenciamento — incluir essa vinculação na documentação.',
+   regra:`Quando comprovado direito adquirido (art. 68) e ausência de supressão além do permitido à época:
+
+1. Calcular RL usando o art. 68
+2. Se houver excedente até 30% → admitir para servidão florestal ou CRA
+
+Condição prévia: sobreposição fundiária deve estar REGULARIZADA antes.`,
+   docs:[
+     {tipo:'pj',  nome:'PJ nº 31997/2022 – CONJUR',desc:'Reconhece aplicação do art. 68 §2º; admite excedente para servidão/CRA'},
+     {tipo:'lei', nome:'Lei Federal nº 12.651/2012 – Art. 68 §2º',desc:'Direito adquirido e excedente de RL'},
+     {tipo:'dec', nome:'Decreto Estadual nº 1.379/2015',desc:'PRA/PA; mecanismos de compensação e servidão ambiental'},
+   ]},
+  {id:20,cat:'rl',status:'req',
+   titulo:'Realocação de área de reserva legal',
+   tags:['realocação','reserva legal','ARL','ganho ambiental','conectividade','AUTEF','RVN','art. 14'],
+   acao:'Relaciona-se à Análise e Validação do CAR (reabertura necessária) e à Análise geoespacial de suporte ao Licenciamento — incluir essas vinculações na documentação.',
+   regra:`Admitir realocação da ARL APENAS com laudo técnico de ganho ambiental (art. 14):
+  • Maior conectividade entre fragmentos
+  • Formação de corredores ecológicos
+  • Proteção de área de maior fragilidade
+
+Supressão de RVN → exigir AUTEF ANTES da intervenção.
+
+Após aprovação → reabertura do CAR necessária para retificação da ARL.`,
+   docs:[
+     {tipo:'pj',  nome:'PJ nº 33271/2022 – CONJUR',desc:'Admite realocação com laudo de ganho ambiental; exige AUTEF prévia'},
+     {tipo:'lei', nome:'Lei Federal nº 12.651/2012 – Art. 14',desc:'Permite realocação de RL com ganho ambiental comprovado'},
+     {tipo:'in',  nome:'IN SEMAS nº 02/2015',desc:'Disciplina autorização de supressão de RVN'},
+     {tipo:'in',  nome:'IN SEMAS nº 08/2015',desc:'Procedimentos para AUTEF no âmbito estadual'},
+   ]},
+  {id:21,cat:'rl',status:'req',
+   titulo:'Redução de RL nas zonas do ZEE do Pará',
+   tags:['ZEE','zoneamento','reserva legal','redução','50%','BR-163','BR-230','zona oeste','calha norte','zona leste'],
+   acao:'Regra objetiva — publicar como procedimento padrão com tabela de zonas e bases legais correspondentes.',
+   regra:`Identificar o ZEE aplicável ao imóvel:
+
+  • Zona Oeste (BR-163/BR-230) → Lei Estadual nº 7.243/2009
+  • Zona Leste e Calha Norte    → Lei Estadual nº 7.398/2010
+  • ZEE BR-163/230 (federal)   → Decreto Federal nº 7.130/2010
+
+Pode-se reduzir RL até 50%, condicionado à regularização ambiental.
+
+OBRIGATÓRIO: registrar no parecer a base legal e o ZEE utilizado.`,
+   docs:[
+     {tipo:'lei', nome:'Lei Estadual nº 7.243/2009',desc:'ZEE Zona Oeste; redução de RL até 50%'},
+     {tipo:'lei', nome:'Lei Estadual nº 7.398/2010',desc:'ZEE Zona Leste e Calha Norte; redução de RL até 50%'},
+     {tipo:'dec', nome:'Decreto Federal nº 7.130/2010',desc:'Autoriza redução de RL para 50% no ZEE BR-163/230'},
+     {tipo:'lei', nome:'Lei Estadual nº 6.745/2005',desc:'Macrozoneamento Ecológico-Econômico do Pará'},
+   ]},
+  {id:22,cat:'pra',status:'req',
+   titulo:'Atualização de status no SICAR após TCA do PRA (análise offline)',
+   tags:['TCA','PRA','SICAR','SIMLAM','offline','status','ATIVO','DTI','averbação'],
+   acao:'Formalizar fluxo documentado: quem solicita ao DTI, em qual prazo e como registrar no processo.',
+   regra:`TCA do PRA (via SIMLAM) assinado e averbado:
+
+→ Solicitar ao DTI atualização do status no SICAR para ATIVO.
+→ Registrar a atualização no processo.`,
+   docs:[
+     {tipo:'memo',nome:'Memorando Circular nº 2/2022 – GEAD/GEAR',desc:'Define fluxo para TCA offline; determina atualização do SICAR pelo DTI'},
+     {tipo:'dec', nome:'Decreto Estadual nº 1.379/2015',desc:'Cria o PRA/PA; disciplina TCA e PRADA'},
+     {tipo:'in',  nome:'IN SEMAS nº 01/2016',desc:'Procedimentos para adesão ao PRA/PA; regulamenta TCA'},
+   ]},
+  {id:23,cat:'pra',status:'pad',
+   titulo:'Análise simplificada de CAR — pequena propriedade (≤ 4 módulos fiscais)',
+   tags:['análise simplificada','pequena propriedade','agricultura familiar','EMATER','4 MF','módulo fiscal','dilação','prazo','art. 55','IN 02/2023','IN 02/2026'],
+   regra:`Para imóveis ≤ 4 MF (agricultura familiar), aplicar metodologia simplificada:
+
+  (i)  Priorizar análise espacial
+  (ii) Dilação de até 36 meses para regularização documental (art. 55 da Lei 12.651)
+  (iii) EMATER → fluxo das 5 etapas
+
+Consultar INs SEMAS nº 02/2023 e nº 02/2026 para critérios atualizados.`,
+   docs:[
+     {tipo:'in',  nome:'IN SEMAS nº 02/2023',desc:'Formaliza a análise simplificada do CAR no Pará'},
+     {tipo:'in',  nome:'IN SEMAS nº 02/2026',desc:'Análise simplificada e retificação de CAR de pequena propriedade — norma mais recente'},
+     {tipo:'pae', nome:'PAE nº 2021/213444 – DIGEO',desc:'Operacionaliza metodologia em 5 etapas com foco em EMATER'},
+     {tipo:'lei', nome:'Lei Federal nº 12.651/2012 – Art. 55',desc:'Prazo para regularização de pequena propriedade'},
+   ]},
+  {id:24,cat:'val',status:'des',
+   titulo:'Análise offline do CAR (ACAR) — minuta não publicada',
+   tags:['análise offline','ACAR','minuta','SICAR','contingência','interrupção'],
+   acao:'Minuta de IN não foi publicada — não aplicar como norma. Utilizar Memo 203410/2019 como referência enquanto não houver publicação formal. Monitorar tramitação.',
+   regra:`Minuta de IN para análise offline e ACAR não foi publicada oficialmente.
+
+Referência vigente: Memo 203410/2019 DIGEO/SAGRA para análise offline em assentamentos/PCT.`,
+   docs:[
+     {tipo:'pae', nome:'PAE nº 2020/258396 – NEL/DIGEO',desc:'Minuta de IN — não publicada'},
+     {tipo:'memo',nome:'Memo nº 203410/2019 – DIGEO/SAGRA',desc:'Referência vigente para análise offline em assentamentos e PCT'},
+   ]},
+  {id:25,cat:'lic',status:'req',
+   titulo:'CAR e PMFS em territórios quilombolas e áreas impeditivas',
+   tags:['quilombola','território quilombola','TI','terra indígena','UC','área impeditiva','PMFS','MPPA','Alto Trombetas'],
+   acao:'Manter filtros de áreas impeditivas atualizados. Regra objetiva — publicar como procedimento padrão.',
+   regra:`Não licenciar PMFS nem validar CAR em TQ reconhecidos sem definição jurídica e fundiária adequada.
+
+Referência: Quilombo Alto Trombetas I — recomendação vinculante do MPPA.
+
+Manter filtros atualizados para áreas impeditivas:
+  • Terras Indígenas (TI)
+  • Territórios Quilombolas (TQ)
+  • UCs de proteção integral
+  • Florestas Públicas não destinadas`,
+   docs:[
+     {tipo:'pae',nome:'PAE 2023/375312 – PMFS Quilombo Alto Trombetas Área I',desc:'Não licenciar PMFS em TQ Alto Trombetas I; recomendação MPPA'},
+     {tipo:'nt', nome:'Diretrizes CNMP/CMA para Atuação do MP no CAR',desc:'Orientações sobre áreas impeditivas e fragilidades documentais'},
+     {tipo:'in', nome:'IN MMA nº 02/2014',desc:'Norma federal de referência'},
+     {tipo:'ofi',nome:'Portaria Interministerial nº 60/2015',desc:'Procedimentos para TI, quilombolas e bens culturais no licenciamento'},
+   ]},
+];
+
+const tipoCls = {memo:'t-memo',pj:'t-pj',in:'t-in',lei:'t-lei',dec:'t-dec',nt:'t-nt',ofi:'t-ofi',par:'t-par',pae:'t-pae'};
+const tipoLabel = {memo:'Memorando',pj:'Parecer Jurídico',in:'IN',lei:'Lei',dec:'Decreto',nt:'Nota Técnica',ofi:'Ofício',par:'Parecer',pae:'PAE'};
+const tipoIcon = {memo:'ti-mail',pj:'ti-scale',in:'ti-clipboard-text',lei:'ti-building-bank',dec:'ti-gavel',nt:'ti-report',ofi:'ti-send',par:'ti-scale',pae:'ti-folders'};
+
+let catAtiva = 'all', statusAtivo = 'all';
+
+function setCategoria(cat, el) {
+  catAtiva = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  filtrar();
+}
+function setStatus(st, el) {
+  statusAtivo = st;
+  document.querySelectorAll('.status-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  filtrar();
+}
+function highlight(text, q) {
+  if (!q) return text;
+  return text.replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi'), '<mark>$1</mark>');
+}
+function filtrar() {
+  const q = document.getElementById('busca').value.toLowerCase().trim();
+  const lista = document.getElementById('lista');
+  lista.innerHTML = '';
+  const cnts = {all:0,doc:0,geo:0,val:0,rl:0,pra:0,lic:0};
+  const scnts = {all:0,pad:0,req:0,rev:0,des:0,ava:0};
+
+  TEMAS.forEach(t => {
+    const hay = (t.titulo+' '+t.tags.join(' ')+' '+t.regra+' '+(t.acao||'')+' '+t.docs.map(d=>d.nome+' '+d.desc).join(' ')).toLowerCase();
+    const matchQ = !q || hay.includes(q);
+    if (matchQ) { cnts[t.cat]++; cnts.all++; scnts[t.status]++; scnts.all++; }
+    if (!matchQ) return;
+    if (catAtiva !== 'all' && t.cat !== catAtiva) return;
+    if (statusAtivo !== 'all' && t.status !== statusAtivo) return;
+    lista.appendChild(renderCard(t, q));
+  });
+
+  Object.keys(cnts).forEach(k => { const el = document.getElementById('cnt-'+k); if (el) el.textContent = cnts[k]; });
+  Object.keys(scnts).forEach(k => { const el = document.getElementById('cnt-s-'+k); if (el) el.textContent = scnts[k]; });
+
+  const shown = lista.children.length;
+  document.getElementById('results-count').textContent = shown === 0
+    ? 'Nenhum resultado.' : `${shown} tema${shown!==1?'s':''} encontrado${shown!==1?'s':''}`;
+  if (shown === 0) lista.innerHTML = `<div class="empty"><i class="ti ti-mood-empty"></i>Nenhum resultado para "${q}".</div>`;
+}
+
+function renderCard(t, q) {
+  const cat = CAT[t.cat];
+  const st = STATUS[t.status];
+  const div = document.createElement('div');
+  div.className = 'tema-card';
+  div.dataset.id = t.id;
+
+  const acaoHtml = st.acao ? `<div class="acao-box ${st.acao}">
+    <i class="ti ${acaoIcon[st.acao]}"></i>
+    <div><strong>${{req:'Ação necessária — requer padronização formal',rev:'Atenção — requer revisão à luz de norma mais recente',des:'Documento descontinuado — não aplicar como norma'}[st.acao]}</strong><br>${highlight(t.acao||'', q)}</div>
+  </div>` : '';
+
+  div.innerHTML = `
+    <div class="tema-header" onclick="toggle(${t.id})">
+      <div class="cat-stripe" style="background:${cat.cor}"></div>
+      <div class="tema-title-wrap">
+        <div class="tema-title">${highlight(t.titulo, q)}</div>
+        <div class="tema-cat-label">${cat.label} · ${t.docs.length} doc${t.docs.length!==1?'s':''}</div>
+      </div>
+      <div class="tema-right">
+        <span class="badge-status ${st.cls}"><i class="ti ${st.icon}" style="font-size:11px;vertical-align:-1px;margin-right:3px"></i>${st.label}</span>
+        <i class="ti ti-chevron-down chevron-ico"></i>
+      </div>
+    </div>
+    <div class="tema-body">
+      ${acaoHtml}
+      <div class="sec-label">Regra padronizada</div>
+      <div class="regra-box">${highlight(t.regra, q)}</div>
+      <div class="sec-label">${t.docs.length} documento${t.docs.length!==1?'s':''} de referência</div>
+      <div class="docs-grid">
+        ${t.docs.map(d=>`
+          <div class="doc-item">
+            <i class="ti ${tipoIcon[d.tipo]||'ti-file'} doc-icon" style="color:${cat.cor}"></i>
+            <div class="doc-text">
+              <div class="doc-nome">${highlight(d.nome,q)}</div>
+              <div class="doc-desc">${highlight(d.desc,q)}</div>
+            </div>
+            <span class="doc-tipo ${tipoCls[d.tipo]||''}">${tipoLabel[d.tipo]||d.tipo}</span>
+          </div>`).join('')}
+      </div>
+      <div class="tags-row">${t.tags.map(tg=>`<span class="tag" onclick="searchTag('${tg}')">${tg}</span>`).join('')}</div>
+    </div>`;
+  return div;
+}
+
+function toggle(id) {
+  const card = document.querySelector(`.tema-card[data-id="${id}"]`);
+  const wasOpen = card.classList.contains('open');
+  document.querySelectorAll('.tema-card.open').forEach(c => c.classList.remove('open'));
+  if (!wasOpen) { card.classList.add('open'); card.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+}
+function searchTag(tag) {
+  document.getElementById('busca').value = tag;
+  filtrar();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+filtrar();
+</script>
+</body>
+</html>
